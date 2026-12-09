@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavinaya | Portfolio</title>
+
+    <style>
+        /* GENERAL STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --accent: #0D9488;
+            --background: #F8FAFC;
+            --card: #FFFFFF;
+            --text: #475569;
+            --heading: #172554;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--background);
+            color: var(--heading);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #FFFFFF;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        nav a {
+            margin-left: 22px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* COMMON SECTION */
+        section {
+            padding: 90px 10%;
+        }
+
+        .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--heading);
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* HOME */
+        #home {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(120deg, #F8FAFC, #E0F2F1);
+        }
+
+        .home-content {
+            max-width: 750px;
+        }
+
+        .home-content h3 {
+            font-size: 23px;
+            color: var(--text);
+        }
+
+        .home-content h1 {
+            font-size: 55px;
+            margin: 10px 0;
+            color: var(--heading);
+        }
+
+        .home-content h2 {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .home-content p {
+            color: var(--text);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #FFFFFF;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #115E59;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        /* ABOUT */
+        #about {
+            background: #F1F5F9;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: var(--text);
+            font-size: 17px;
+        }
+
+        /* EDUCATION */
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARDS */
+        .card {
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text);
+        }
+
+        /* SKILLS */
+        #skills {
+            background: #F1F5F9;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #FFFFFF;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .skill-card h3 {
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--text);
+        }
+
+        /* PROJECTS */
+        .project-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .project-card {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .project-card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .project-card ul {
+            padding-left: 22px;
+            color: var(--text);
+            margin-top: 15px;
+        }
+
+        /* CERTIFICATIONS */
+        #certifications {
+            background: #F1F5F9;
+        }
+
+        .cert-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievement-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .achievement-container .card {
+            margin-bottom: 15px;
+        }
+
+        /* CONTACT */
+        #contact {
+            background: #172554;
+            color: #FFFFFF;
+            text-align: center;
+        }
+
+        #contact .section-title {
+            color: #FFFFFF;
+        }
+
+        .contact-content p {
+            color: #CBD5E1;
+            margin: 12px 0;
+        }
+
+        .contact-content a {
+            color: #5EEAD4;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #0F172A;
+            color: #CBD5E1;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .home-content h1 {
+                font-size: 38px;
+            }
+
+            .home-content h2 {
+                font-size: 22px;
+            }
+
+            section {
+                padding: 60px 7%;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">Kavinaya.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div class="home-content">
+            <h3>Hello, I'm</h3>
+            <h1>Kavinaya L S</h1>
+            <h2>Software Developer</h2>
+
+            <p>
+                B.Tech Information Technology student passionate about
+                software development, problem solving, and building
+                innovative full-stack web applications.
+            </p>
+
+            <a href="#about" class="btn">Explore My Portfolio</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-content">
+            <p>
+                I am a B.Tech Information Technology student at
+                Bannari Amman Institute of Technology with a strong
+                interest in software development.
+
+                I have experience building full-stack applications
+                using React.js, Node.js, Express.js, and MongoDB.
+
+                I have a strong foundation in Object-Oriented
+                Programming, Data Structures and Algorithms, and Java.
+
+                I enjoy solving programming challenges, learning
+                new technologies, and developing practical solutions
+                to real-world problems.
+            </p>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education">
+        <h2 class="section-title">My <span>Education</span></h2>
+
+        <div class="education-container">
+
+            <div class="card">
+                <h3>B.Tech Information Technology</h3>
+                <p>Bannari Amman Institute of Technology</p>
+                <p>2024 – 2028</p>
+                <p>CGPA: 7.77</p>
+            </div>
+
+            <div class="card">
+                <h3>Class XII - CBSE</h3>
+                <p>Shri Vidhya Mandhir</p>
+                <p>2022 – 2024</p>
+                <p>Percentage: 73%</p>
+            </div>
+
+            <div class="card">
+                <h3>Class X - CBSE</h3>
+                <p>Shri Vidhya Mandhir</p>
+                <p>2021 – 2022</p>
+                <p>Percentage: 89.6%</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">Technical <span>Skills</span></h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <p>Java, JavaScript, C++, C, Python</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Frontend Development</h3>
+                <p>HTML5, CSS3, React.js, Tailwind CSS</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Backend Development</h3>
+                <p>Node.js, Express.js, REST APIs</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Databases</h3>
+                <p>MongoDB, MySQL</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools & Platforms</h3>
+                <p>Git, GitHub, VS Code, npm, Figma</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Core Concepts</h3>
+                <p>OOP, Data Structures and Algorithms</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECT SECTION -->
+    <section id="projects">
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <h3>Dynamic Tour Management and Tracking System</h3>
+
+                <p><strong>Technologies:</strong>
+                    React.js, Node.js, Express.js, MongoDB,
+                    Google Maps API
+                </p>
+
+                <ul>
+                    <li>
+                        Built a full-stack web application for
+                        real-time tourist tracking and tour group coordination.
+                    </li>
+
+                    <li>
+                        Developed interactive dashboards to monitor
+                        tourist locations, tour progress, and itineraries.
+                    </li>
+
+                    <li>
+                        Implemented REST APIs to manage tourist data,
+                        tours, itineraries, and location updates.
+                    </li>
+
+                    <li>
+                        Added dynamic itinerary adjustment and
+                        notification features to handle delays.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications">
+        <h2 class="section-title">My <span>Certifications</span></h2>
+
+        <div class="cert-container">
+
+            <div class="card">
+                <h3>Oracle Certified Foundations Associate</h3>
+                <p>Oracle | 2025</p>
+            </div>
+
+            <div class="card">
+                <h3>Introduction to Internet of Things</h3>
+                <p>NPTEL - Gold | 2025</p>
+            </div>
+
+            <div class="card">
+                <h3>Introduction to Embedded System Design</h3>
+                <p>NPTEL - Elite | 2025</p>
+            </div>
+
+            <div class="card">
+                <h3>Python Fundamentals</h3>
+                <p>Infosys Springboard | 2025</p>
+            </div>
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>Udemy | 2026</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section id="achievements">
+        <h2 class="section-title">Achievements & <span>Events</span></h2>
+
+        <div class="achievement-container">
+
+            <div class="card">
+                <h3>LeetCode</h3>
+                <p>Solved 70+ programming problems.</p>
+            </div>
+
+            <div class="card">
+                <h3>Smart India Hackathon 2025</h3>
+                <p>Participated in the national-level hackathon.</p>
+            </div>
+
+            <div class="card">
+                <h3>VCET Hackelite</h3>
+                <p>Participated in the hackathon event.</p>
+            </div>
+
+            <div class="card">
+                <h3>TCS CodeVita</h3>
+                <p>Participated in Level 1.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+
+        <div class="contact-content">
+
+            <p>Let's connect and build something meaningful!</p>
+
+            <p>
+                Email:
+                <a href="mailto:kavinayals.it24@bitsathy.ac.in">
+                    kavinayals.it24@bitsathy.ac.in
+                </a>
+            </p>
+
+            <p>Phone: +91 9894047953</p>
+
+            <p>
+                <a href="https://www.linkedin.com/" target="_blank">
+                    LinkedIn
+                </a>
+                |
+                <a href="https://github.com/" target="_blank">
+                    GitHub
+                </a>
+                |
+                <a href="https://leetcode.com/" target="_blank">
+                    LeetCode
+                </a>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Kavinaya L S. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
